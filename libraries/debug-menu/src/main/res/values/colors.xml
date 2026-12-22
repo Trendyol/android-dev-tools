@@ -12,6 +12,8 @@
     <color name="debug_menu_color_icon_tint">#ffffff</color>
     <color name="debug_menu_color_switch_thumb_tint">#ffffff</color>
 
+    <color name="debug_menu_color_badge_ring_off">#757575</color>
+
     <color name="debug_menu_color_item_0">#5BA6FF</color>
     <color name="debug_menu_color_item_1">#A2DC23</color>
     <color name="debug_menu_color_item_2">#53D2D1</color>
@@ -19,6 +21,13 @@
     <color name="debug_menu_color_item_4">#FC9181</color>
     <color name="debug_menu_color_item_5">#5C79E1</color>
     <color name="debug_menu_color_item_6">#CA84E4</color>
+    <color name="debug_menu_color_item_7">#E36D36</color>
+    <color name="debug_menu_color_item_8">#CE8914</color>
+    <color name="debug_menu_color_item_9">#DB5793</color>
+    <color name="debug_menu_color_item_10">#279D83</color>
+    <color name="debug_menu_color_item_11">#637D92</color>
+    <color name="debug_menu_color_item_12">#C54D59</color>
+    <color name="debug_menu_color_item_13">#4B9C50</color>
 
     <array name="debug_menu_array_item_color">
         <item>@color/debug_menu_color_item_0</item>
@@ -28,5 +37,12 @@
         <item>@color/debug_menu_color_item_4</item>
         <item>@color/debug_menu_color_item_5</item>
         <item>@color/debug_menu_color_item_6</item>
+        <item>@color/debug_menu_color_item_7</item>
+        <item>@color/debug_menu_color_item_8</item>
+        <item>@color/debug_menu_color_item_9</item>
+        <item>@color/debug_menu_color_item_10</item>
+        <item>@color/debug_menu_color_item_11</item>
+        <item>@color/debug_menu_color_item_12</item>
+        <item>@color/debug_menu_color_item_13</item>
     </array>
 </resources>

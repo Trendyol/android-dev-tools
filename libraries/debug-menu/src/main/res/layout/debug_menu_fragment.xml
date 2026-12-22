@@ -25,6 +25,22 @@
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewBadges"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:visibility="gone"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/appBarDebugMenu"
+        tools:listitem="@layout/debug_menu_badge"
+        tools:visibility="visible" />
+
+    <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewDebugMenu"
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -33,6 +49,6 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/appBarDebugMenu"
+        app:layout_constraintTop_toBottomOf="@id/recyclerViewBadges"
         tools:listitem="@layout/debug_menu_item" />
 </androidx.constraintlayout.widget.ConstraintLayout>

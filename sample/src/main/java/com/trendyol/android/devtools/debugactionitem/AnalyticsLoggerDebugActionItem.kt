@@ -9,6 +9,7 @@ class AnalyticsLoggerDebugActionItem : DebugActionItem.Switchable(
     iconDrawableRes = R.drawable.ic_analytics,
     description = "Switch to hide notifications.",
     initialState = true,
+    listOrder = 1,
 ) {
 
     override fun onClickItem() {

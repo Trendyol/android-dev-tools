@@ -7,13 +7,22 @@ sealed class DebugActionItem(
     internal open var text: String,
     @get:DrawableRes internal open var iconDrawableRes: Int,
     internal open var description: String?,
+    val type: Type,
+    val listOrder: Int?,
 ) {
 
-    abstract class Clickable(
+    enum class Type {
+        LIST_ITEM,
+        BADGE,
+    }
+
+    abstract class Clickable @JvmOverloads constructor(
         override var text: String,
         @get:DrawableRes override var iconDrawableRes: Int,
         override var description: String?,
-    ) : DebugActionItem(text, iconDrawableRes, description) {
+        type: Type = Type.LIST_ITEM,
+        listOrder: Int? = null,
+    ) : DebugActionItem(text, iconDrawableRes, description, type, listOrder) {
 
         abstract fun onClickItem()
     }
@@ -23,7 +32,16 @@ sealed class DebugActionItem(
         @get:DrawableRes override var iconDrawableRes: Int,
         override var description: String?,
         initialState: Boolean = false,
-    ) : Clickable(text, iconDrawableRes, description) {
+        type: Type = Type.LIST_ITEM,
+        listOrder: Int? = null,
+    ) : Clickable(text, iconDrawableRes, description, type, listOrder) {
+
+        constructor(
+            text: String,
+            @DrawableRes iconDrawableRes: Int,
+            description: String?,
+            initialState: Boolean = false,
+        ) : this(text, iconDrawableRes, description, initialState, Type.LIST_ITEM)
 
         internal var lastState = initialState
 
