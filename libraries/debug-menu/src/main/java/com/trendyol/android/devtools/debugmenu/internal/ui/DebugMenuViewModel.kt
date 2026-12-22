@@ -10,13 +10,13 @@ internal class DebugMenuViewModel constructor(private val debugMenuUseCase: Debu
 
     fun getDebugActions(): LiveData<List<DebugActionItem>> = debugMenuUseCase.getDebugActions()
 
-    fun getUpdatedItemIndex(): SingleLiveEvent<Int> = debugMenuUseCase.updateItemAtIndex()
+    fun getUpdatedItem(): SingleLiveEvent<DebugActionItem> = debugMenuUseCase.getUpdatedItem()
 
-    fun onDebugActionItemClick(index: Int) {
-        debugMenuUseCase.onDebugActionItemClick(index)
+    fun onDebugActionItemClick(item: DebugActionItem.Clickable) {
+        debugMenuUseCase.onDebugActionItemClick(item)
     }
 
-    fun onDebugActionItemChecked(index: Int, checked: Boolean) {
-        debugMenuUseCase.onDebugActionItemChecked(index, checked)
+    fun onDebugActionItemChecked(item: DebugActionItem.Switchable, checked: Boolean) {
+        debugMenuUseCase.onDebugActionItemChecked(item, checked)
     }
 }

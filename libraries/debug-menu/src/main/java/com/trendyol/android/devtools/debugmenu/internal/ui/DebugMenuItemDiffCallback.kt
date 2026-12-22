@@ -3,18 +3,15 @@ package com.trendyol.android.devtools.debugmenu.internal.ui
 import androidx.recyclerview.widget.DiffUtil
 import com.trendyol.android.devtools.debugmenu.DebugActionItem
 
-class DebugMenuItemDiffCallback : DiffUtil.ItemCallback<DebugActionItem>() {
+internal data class DebugMenuEntry(val item: DebugActionItem, val colorIndex: Int)
 
-    override fun areItemsTheSame(oldItem: DebugActionItem, newItem: DebugActionItem): Boolean {
-        val isTextsSame = oldItem.text == newItem.text
-        val isDescriptionsSame = oldItem.description == newItem.description
-        val isIconsSame = oldItem.iconDrawableRes == newItem.iconDrawableRes
-        val isLastStatesSame = (oldItem as? DebugActionItem.Switchable)?.lastState ==
-            (newItem as? DebugActionItem.Switchable)?.lastState
-        return isTextsSame && isDescriptionsSame && isIconsSame && isLastStatesSame
+internal class DebugMenuItemDiffCallback : DiffUtil.ItemCallback<DebugMenuEntry>() {
+
+    override fun areItemsTheSame(oldItem: DebugMenuEntry, newItem: DebugMenuEntry): Boolean {
+        return oldItem.item === newItem.item
     }
 
-    override fun areContentsTheSame(oldItem: DebugActionItem, newItem: DebugActionItem): Boolean {
-        return oldItem == newItem
+    override fun areContentsTheSame(oldItem: DebugMenuEntry, newItem: DebugMenuEntry): Boolean {
+        return oldItem.colorIndex == newItem.colorIndex
     }
 }

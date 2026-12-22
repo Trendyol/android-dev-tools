@@ -14,6 +14,7 @@ import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 
 class DebugToast private constructor() {
 
@@ -55,7 +56,7 @@ class DebugToast private constructor() {
     }
 
     private fun createActionIntent(context: Context): PendingIntent {
-        val actionIntent = Intent(INTENT_ACTION_TOGGLE_TOAST)
+        val actionIntent = Intent(INTENT_ACTION_TOGGLE_TOAST).setPackage(context.packageName)
         return PendingIntent.getBroadcast(
             context,
             System.currentTimeMillis().toInt(),
@@ -76,9 +77,11 @@ class DebugToast private constructor() {
     }
 
     private fun initBroadcastReceiver(context: Context) {
-        context.registerReceiver(
+        ContextCompat.registerReceiver(
+            context,
             broadcastReceiver,
             IntentFilter(INTENT_ACTION_TOGGLE_TOAST),
+            ContextCompat.RECEIVER_NOT_EXPORTED,
         )
     }
 

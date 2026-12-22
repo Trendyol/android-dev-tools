@@ -8,30 +8,29 @@ import com.trendyol.android.devtools.debugmenu.internal.lifecycle.SingleLiveEven
 internal class DebugMenuUseCase {
 
     private val items: MutableList<DebugActionItem> = mutableListOf()
-    private val debugActions: MutableLiveData<List<DebugActionItem>> = MutableLiveData(mutableListOf())
-    private val updateItemLiveData: SingleLiveEvent<Int> = SingleLiveEvent()
+    private val debugActions: MutableLiveData<List<DebugActionItem>> = MutableLiveData(emptyList())
+    private val updateItemLiveData: SingleLiveEvent<DebugActionItem> = SingleLiveEvent()
 
     fun getDebugActions(): LiveData<List<DebugActionItem>> = debugActions
-    fun updateItemAtIndex(): SingleLiveEvent<Int> = updateItemLiveData
+    fun getUpdatedItem(): SingleLiveEvent<DebugActionItem> = updateItemLiveData
 
     fun addDebugActionItems(debugActions: List<DebugActionItem>) {
         items.addAll(debugActions)
-        this.debugActions.postValue(items)
+        this.debugActions.postValue(items.sortedWith(compareBy(nullsLast<Int>()) { it.listOrder }))
     }
 
-    fun onDebugActionItemClick(index: Int) {
-        (items.getOrNull(index) as? DebugActionItem.Clickable)?.onClickItem()
+    fun onDebugActionItemClick(item: DebugActionItem.Clickable) {
+        item.onClickItem()
     }
 
-    fun onDebugActionItemChecked(index: Int, checked: Boolean) {
-        val debugActionItem = items.getOrNull(index) as? DebugActionItem.Switchable ?: return
-        debugActionItem.lastState = checked
-        debugActionItem.onCheckboxStatusChanged(checked)
+    fun onDebugActionItemChecked(item: DebugActionItem.Switchable, checked: Boolean) {
+        item.lastState = checked
+        item.onCheckboxStatusChanged(checked)
     }
 
     fun onDebugActionItemUpdated(debugActionItem: DebugActionItem) {
-        val indexToBeUpdated = items.indexOfFirst { it == debugActionItem }.takeIf { it != -1 } ?: return
-
-        updateItemLiveData.postValue(indexToBeUpdated)
+        if (items.any { it === debugActionItem }) {
+            updateItemLiveData.postValue(debugActionItem)
+        }
     }
 }

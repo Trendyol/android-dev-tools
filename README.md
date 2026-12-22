@@ -228,6 +228,11 @@ Environment Manager provides environment selection dialog can be opened from the
 ## Debug Menu
 Debug Menu provides a debug page build with predefined custom action and events.
 
+`DebugActionItem.Clickable` and `DebugActionItem.Switchable` accept two optional parameters:
+
+- `type` defaults to `DebugActionItem.Type.LIST_ITEM`, which keeps the standard row. Use `DebugActionItem.Type.BADGE` to show an action in the horizontal badge strip above the list. Tapping a switchable badge toggles it: the ring uses the standard switch's checked color when on and gray when off. Long-pressing it runs `onClickItem()` without toggling.
+- `listOrder` sorts items within each type from lowest to highest. Items without an order come last, and items with the same order keep their registration order.
+
 ### Setup
 ```gradle
 "com.trendyol.android.devtools:debug-menu:$version"

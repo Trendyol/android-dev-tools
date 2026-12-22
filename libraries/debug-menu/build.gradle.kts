@@ -37,7 +37,7 @@ android {
 }
 
 group = "com.trendyol.android.devtools"
-version = "0.7.0"
+version = "1.0.0"
 
 publishConfig {
     defaultConfiguration(
